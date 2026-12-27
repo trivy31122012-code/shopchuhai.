@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: vydev-telegram-shop
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: CUSTOMER_BOT_TOKEN
+        sync: false
+      - key: APPROVAL_BOT_TOKEN
+        sync: false
+      - key: MANAGEMENT_BOT_TOKEN
+        sync: false
+      - key: SUPER_ADMIN_IDS
+        sync: false
+      - key: SEPAY_API_KEY
+        sync: false
+      - key: SEPAY_BANK_ACCOUNT
+        sync: false
+      - key: DOITHE_API_URL
+        value: https://doithe.vn/chargingws/v2
+      - key: DOITHE_PARTNER_ID
+        sync: false
+      - key: DOITHE_PARTNER_KEY
+        sync: false
+      - key: DOITHE_CALLBACK_URL
+        sync: false
